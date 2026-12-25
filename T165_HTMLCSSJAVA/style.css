@@ -1,0 +1,75 @@
+/* width lebar, heigh tinggi */
+/*z index buat atur layer */
+
+
+header {
+    display: flex;
+    justify-content: center;
+}
+.guild {
+    background-image: url("Assets/World/guild.jpg");
+    background-size: cover;
+}
+.splash {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+.langit {
+    position: absolute;
+    top: 0;       
+    left: 0;         
+    width: 100%;     
+    height: 100%;  
+    object-fit: cover; 
+    z-index: 1;
+}
+.mountain {
+position: absolute;
+    top: 0;       
+    left: 0;         
+    width: 100%;     
+    height: 100%;  
+    object-fit: cover; 
+z-index: 2;
+}
+.tree {
+    position: absolute;
+        top: 0;       
+    left: 0;         
+    width: 100%;     
+    height: 100%;  
+    object-fit: cover; 
+    z-index: 3;
+}
+.grass {
+    position: absolute;
+        top: 0;       
+    left: 0;         
+    width: 100%;     
+    height: 100%;  
+    object-fit: cover; 
+    z-index: 6;
+}
+.grass2 {
+    position: absolute;
+        top: 0;       
+    left: 0;         
+    width: 100%;     
+    height: 100%;  
+    object-fit: cover; 
+    z-index: 4;
+}
+
+.rimuwu {
+    position: absolute;
+    width: 20%;
+    left: 50%;
+    bottom: 10%;
+    transform: translateX(-50%);  
+    z-index: 5;
+}
+.h1 {
+    position: absolute;
+    align-items: center;
+}
