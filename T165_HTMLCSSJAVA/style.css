@@ -1,7 +1,12 @@
 /* width lebar, heigh tinggi */
 /*z index buat atur layer */
-
-
+html {
+    scroll-behavior: smooth; /* SIMPELNYA die kek nge slide bukan loncat */
+    scroll-snap-type: y proximity; /* scroll bar nempel ke section kalo ud deket */
+}
+body {
+    margin: 0; /* hapus putih" kelebihan */
+}
 header {
     display: flex;
     justify-content: center;
@@ -10,66 +15,300 @@ header {
     background-image: url("Assets/World/guild.jpg");
     background-size: cover;
 }
-.splash {
+
+.main {
     position: relative;
+    width: 100%;
     height: 100vh;
     overflow: hidden;
+    /* pointer-events: none; */
 }
-.langit {
-    position: absolute;
-    top: 0;       
-    left: 0;         
-    width: 100%;     
-    height: 100%;  
-    object-fit: cover; 
+/* keyframe and importan font */
+@font-face {
+    font-family: "Bangers";
+    src: url(Assets/Font/Bangers.ttf);
+}
+@font-face {
+    font-family: "DelaGothic";
+    src: url(Assets/Font/DelaGothic.ttf);
+}
+@font-face {
+    font-family: "Electroharmonix";
+    src: url(Assets/Font/Electroharmonix.otf);
+}
+@keyframes identifier {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@keyframes rimuwuk {
+    0% {
+        transform:translateY(0%); scale: 1 1;
+    }
+    50% {
+        transform:translateY(-5%); scale: 0.9 1.1;
+    }
+    100%{
+        transform:translateY(0%); scale: 1 1;     
+    }
+}
+@keyframes rimuwuk-hover {
+    0% {
+        transform:translateY(0%); scale:1 1;
+    }
+    50% {
+        transform:translateY(-10%); scale: 0.8 1.2;
+    }
+    100%{
+        transform:translateY(0%); scale: 1 1;     
+    }
+}
+
+/* splash screen */
+.langit { 
     z-index: 1;
 }
 .mountain {
-position: absolute;
-    top: 0;       
-    left: 0;         
-    width: 100%;     
-    height: 100%;  
-    object-fit: cover; 
 z-index: 2;
 }
 .tree {
-    position: absolute;
-        top: 0;       
-    left: 0;         
-    width: 100%;     
-    height: 100%;  
-    object-fit: cover; 
     z-index: 3;
 }
 .grass {
-    position: absolute;
-        top: 0;       
-    left: 0;         
-    width: 100%;     
-    height: 100%;  
-    object-fit: cover; 
     z-index: 6;
+    pointer-events: none;
 }
 .grass2 {
-    position: absolute;
-        top: 0;       
-    left: 0;         
-    width: 100%;     
-    height: 100%;  
-    object-fit: cover; 
     z-index: 4;
 }
 
-.rimuwu {
-    position: absolute;
-    width: 20%;
-    left: 50%;
-    bottom: 10%;
-    transform: translateX(-50%);  
-    z-index: 5;
-}
 .h1 {
     position: absolute;
     align-items: center;
 }
+.layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0; /* jarak ke semua arah*/
+    object-fit: cover; /* image akan ikutin ukuran container */
+    transform: translate(var(--gx), var(--gy));
+    /* scale: 1.05; */
+    transition: transform 0.3s ease-out;
+}
+img.layer {
+    scale: 1.07;
+}
+.rimuwu {
+    position: absolute;
+    width: 20%;
+    left: 0;
+    right: 0;
+    bottom: 20%;
+    margin: 0 auto;
+    object-fit: fill;  
+    z-index: 5;
+    transition: transform 0.3s ease-out;
+    transform: translate(var(--gx), var(--gy));
+}
+
+.rimuwu img {
+    width: 100%;
+    animation: rimuwuk 2s ease-in-out infinite;
+    z-index: 5;
+    display: block;
+}
+.rimuwu img:hover {
+    width: 100%;
+    animation: rimuwuk-hover 0.5s ease-in-out infinite;
+    z-index: 5;
+}
+
+.splashbody {
+    margin: 0;
+
+}
+.splashtext .judul {
+    font-family: "Electroharmonix";
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9.5vw;
+    color: white;
+}
+.splashtext .atas {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "Bangers";
+    font-size: 1.5vw;
+    z-index: 2;
+    background-color: black;
+    color: white;
+    padding: 4px 100px;
+    border: 10px solid gray;
+}
+.splashtext .bawah {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "DelaGothic";
+    font-size: 1.5vw;
+    bottom: 3%;
+    z-index: 7;
+    color: gray;
+    animation: identifier 2s ease-in-out infinite;
+}
+.loretext {
+    position: absolute;
+    left: 3%;
+    top: 15%;
+    z-index: 5;
+}
+.loretext .judul {
+    position: absolute;
+    font-size: 3vw;
+    z-index: 3;
+    left: 3%;
+    top: 15%;
+    color: white;
+    font-style: italic;
+    text-shadow: 10px 10px 0 black; 
+}
+.loretext .atas {
+    position: absolute;
+    background-color: black;
+    color: white;
+    padding: 10px 30px;
+    font-family: "DelaGothic";
+    font-style: italic;
+    font-size: 0.6vw;
+}
+.loretext #bawahs {
+    position: absolute;
+    color: white;
+    padding: 10px 30px;
+    font-family: "DelaGothic";
+    font-style: italic;
+    font-size: 0.6vw;
+
+}
+/* khusus navbar things */
+.navbar {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 1000;
+}
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 8px 28px;
+    background-color: white;
+    border: 4px solid black;
+    border-radius: 999px;
+    box-shadow: 0 6px 0 black;
+}
+.nav-list .nomor-nav {
+    color: red;
+    font-size: 1.5vw;
+    margin: 5px;
+}
+.nav-list a {
+    font-family: "Bangers";
+    font-size: 1.4rem;
+    font-style: italic;
+    letter-spacing: 1px; 
+    color: black;
+    text-decoration: none;
+}
+.logo a{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 22px 6px 6px;
+    background-color: black;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 red;
+    font-weight: normal;
+}
+.badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: radial-gradient(circle at 30% 30%, white 0 12%);
+}
+.logo-text {
+    font-family: "Electroharmonix";
+    font-size: 1.6rem;
+    color: white;
+}
+.dropdown {
+    position: relative;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    min-width: 210px;
+    list-style: none;
+    margin: 0;
+    padding: 8px 0;
+    background-color: white;
+    border: 3px solid black;
+    box-shadow: 4px 4px 0 black;
+}
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+.dropdown-menu a {
+    display: block;
+    padding: 6px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-style: normal;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+}
+.dropdown-menu a:hover {
+    background-color: black;
+    color: white;
+}
+/* LORE THINGS */
+main section {
+    position: relative;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    scroll-margin-top: 0;
+}
+
+.forest {
+    height: 100vh;
+    overflow: hidden;
+}
+.test1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-top: 100px;
+    font-family: "Bangers";
+    font-size: 5rem;
+    color: white;
+}
+

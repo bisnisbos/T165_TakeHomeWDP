@@ -6,18 +6,60 @@
     <title>lore</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-        <header>
+<body class="lorebody">
+            <header class="navbar">
             <nav>
-            <a href="lore.html">01 LORE</a>
-            <a href="character.html">02 CHARACTER </a>
-            <a href="world.html">03 WORLD</a>
-            <a href="main.html">TENSUWA</a>
-            <a href="predator.html">04 PREDATOR</a>
-            <a href="guild.html">05 GUILD</a>
-            <a href="credits.html">06 CREDITS</a>
-            <br>
+                <ul class="nav-list">
+                <li class="dropdown">
+                    <a href="lore.html" aria-current="page"> <span class="nomor-nav">01</span>LORE</a>
+                    <ul class="dropdown-menu">
+                    <li><a href="lore.html#forest">JuRa Forest(live)</a></li>
+                    <li><a href="lore.html#volumes">Manga volumes</a></li>
+                    <li><a href="lore.html#trailer">Movie trailer</a></li>
+                    <li><a href="lore.html#story">The story so far</a></li>
+                    <li><a href="lore.html#rules">Three rules of tempest</a></li>
+                    </ul>
+                </li>
+                <li><a href="character.html"><span class="nomor-nav">02</span>CHARACTER</a></li>
+                <li><a href="world.html"><span class="nomor-nav">03</span>WORLD</a></li>
+                <li class="logo">
+                    <a href="splash.html">
+                        <span class="gambar"></span>
+                        <span class="logo-text">TENSUWA</span>
+                    </a>
+                </li>
+                <li><a href="predator.html"><span class="nomor-nav">04</span>PREDATOR</a></li>
+                <li><a href="guild.html"><span class="nomor-nav">05</span>GUILD</a></li>
+                <li><a href="credits.html"><span class="nomor-nav">06</span>CREDITS</a></li>
+                </ul>
             </nav>
     </header>
+    <main class="splash">
+        <section id="forest" class="forest">
+    <div class="layer">
+        <img class="layer langit" data-depth="0.3" src="Assets/Splash/Sky.png" alt="">
+        <img class="layer mountain" data-depth="0.4" src="Assets/Splash/Mountain.png" alt="">
+        <img class="layer tree" data-depth="0.7" src="Assets/Splash/Tree.png" alt="">
+        <img class="layer grass" data-depth="1.5" src="Assets/Splash/Grass.png" alt="">
+        <img class="layer grass2" data-depth="1"   src="Assets/Splash/Grass2.png" alt="">
+        </div>
+    <div class="loretext">
+        <p class="atas"> COLOR PAGE </p>
+        <h1 class="judul">JURA FOREST</h1>
+        <p class="bawah">Everyone here is alive. Click them</p>
+    </div>
+    </section>
+    <section id="volumes" class="manga" style="background-color: yellow;">THE STORY SO FAR</section>
+    <section id="trailer" class="test1" style="background-color: blue;">TRAILER</section>
+   <section id="story" class="story">
+        <img class="cave" src="Assets/Scenes/cave.jpg" alt="">
+        <img class="veldora" src="Assets/Manga/m_veldora.webp" alt="">
+        <img class="magicule" src="Assets/Scenes/magicule.jpg" alt="">
+        <img class="m_slime" src="Assets/Manga/m_slime.webp" alt="">
+    </section>
+    <section id="rules" class="test1" style="background-color: green;">THREE RULES OF TEMPEST</section>
+    </main>
+    
 </body>
+<script src="script.js"></script>
 </html>

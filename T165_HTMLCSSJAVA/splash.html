@@ -6,18 +6,23 @@
     <title>Index awal</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="splashbody">
     <main class="splash">
-    <img class="langit" src="Assets/Splash/Sky.png" alt="">
-    <img class="rimuwu" src="Assets/Splash/rimuwu.png" alt="">
-    <img class="grass" src="Assets/Splash/Grass.png" alt="">
-    <img class="grass2" src="Assets/Splash/Grass2.png" alt="">
-    <img class="mountain" src="Assets/Splash/Mountain.png" alt="">
-    <img class="tree" src="Assets/Splash/Tree.png" alt="">
+    <div class="layer">
+        <img class="layer langit" data-depth="0.1" src="Assets/Splash/Sky.png" alt="">
+        <img class="layer mountain" data-depth="0.2" src="Assets/Splash/Mountain.png" alt="">
+        <img class="layer tree" data-depth="0.4" src="Assets/Splash/Tree.png" alt="">
+        <img class="layer grass" data-depth="0.5" src="Assets/Splash/Grass.png" alt="">
+        <img class="layer grass2" data-depth="0.4"   src="Assets/Splash/Grass2.png" alt="">
+        <a class="rimuwu" href="main.html" data-depth="1"><img src="Assets/Splash/rimuwu.png" alt=""></a>
+    </div>
+    <div class="splashtext">
+        <p class="atas"> TENSUWA • SPECIAL COLOR COVER • VOL. 01 </p>
+        <h1 class="judul">Tensuwa</h1>
+        <p class="bawah">CLICK RIMURU TO ENTER MANGA</p>
+    </div>
     </main>
 
-    <div class="judul">
-        <h1>Tensuwa</h1>
-    </div>
+<script src="script.js"></script>
 </body>
 </html>
